@@ -1,5 +1,6 @@
 #include "../include/solver.hpp"
 #include <cmath>
+#include <algorithm>
 
 namespace task
 {   
@@ -24,6 +25,9 @@ namespace task
             return 0;
         }
 
+        //  旋转向量(3x1) -> 旋转矩阵(3x3)
+        cv::Rodrigues(rvec, r_mat);
+
         return 1;
     }
 
@@ -37,15 +41,18 @@ namespace task
         }
         cv::Mat rmat;
 
-        double roll, pitch, yaw;
-        yaw = 0;
-        pitch = 0;
-        roll = 0;
+        //  R = Rz(yaw) * Ry(pitch) * Rx(roll)，按矩阵元素反解三个欧拉角
+        double pitch = std::asin(std::clamp(-Rmat.at<double>(2, 0), -1.0, 1.0));
+        double yaw = std::atan2(Rmat.at<double>(1, 0), Rmat.at<double>(0, 0));
+        double roll = std::atan2(Rmat.at<double>(2, 1), Rmat.at<double>(2, 2));
+
         six_dofs.euler = cv::Vec3d(yaw * RAD2DEG, pitch * RAD2DEG, roll * RAD2DEG);
         return 1;    
     }
 
     bool Solver::vec2euler()
     {
+        //  一步到位：旋转向量 -> 旋转矩阵 -> 欧拉角
+        return vec2mat(r_vec) && mat2euler(r_mat);
     }
 }

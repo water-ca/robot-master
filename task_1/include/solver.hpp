@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <opencv2/opencv.hpp>
+#include <opencv2/geometry.hpp>
 
 namespace task
 {
@@ -23,10 +24,10 @@ static const double ARMOR_WIDTH = 0.135; // 装甲板宽带 单位：米
 // 对于我们而言，也就是装甲板坐标系下4个点的坐标。
 // 请你填写下面的 object_points:
 static const std::vector<cv::Point3f> object_points {
-    {0, 0, 0},         //Point 1   left_top
-    {0, 0, 0},         //Point 2   right_top
-    {0, 0, 0},         //Point 3   right_bottom
-    {0, 0, 0}          //Point 4   left_bottom
+    {-ARMOR_WIDTH/2, -LIGHTBAR_LENGTH/2, 0},         //Point 1   left_top
+    {ARMOR_WIDTH/2, -LIGHTBAR_LENGTH/2, 0},         //Point 2   right_top
+    {ARMOR_WIDTH/2, LIGHTBAR_LENGTH/2, 0},         //Point 3   right_bottom
+    {-ARMOR_WIDTH/2, LIGHTBAR_LENGTH/2, 0}          //Point 4   left_bottom
  };
 
 const double RAD2DEG = 180.0 / CV_PI;

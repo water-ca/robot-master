@@ -1,4 +1,5 @@
 #include "../include/detector.hpp"
+#include <opencv2/geometry.hpp>
 
 namespace task
 {
